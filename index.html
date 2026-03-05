@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetic Novels - Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #e8f5e9;
+            --bg-tertiary: #ffffff;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e0e0e0;
+            --green-dark: #2d5016;
+            --green-light: #1b5e20;
+            --green-accent: #00c853;
+            --purple-dark: #6a1b9a;
+            --purple-light: #4a148c;
+            --purple-lighter: #7b1fa2;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --form-border: #c8e6c9;
+            --empty-text: #999;
+        }
+
+        body.dark-mode {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #161616;
+            --bg-tertiary: #1f1f1f;
+            --text-primary: #ffffff;
+            --text-secondary: #f0f0f0;
+            --border-color: #333;
+            --form-border: #444;
+            --shadow: rgba(0, 0, 0, 0.7);
+            --empty-text: #cccccc;
+            --green-dark: #4ade80;
+            --green-light: #22c55e;
+            --green-accent: #84cc16;
+            --purple-dark: #d946ef;
+            --purple-light: #e879f9;
+            --purple-lighter: #f0abfc;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--purple-dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        nav {
+            background-color: var(--green-light);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            transition: background 0.3s ease;
+        }
+
+        nav button {
+            background-color: var(--purple-light);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background-color: var(--purple-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        nav button.active {
+            background-color: var(--purple-lighter);
+            border: 2px solid var(--green-accent);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .form-section {
+            background: var(--bg-tertiary);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--purple-light);
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-section h2 {
+            color: var(--green-dark);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid var(--green-accent);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--purple-light);
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--form-border);
+            border-radius: 5px;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--purple-dark);
+            box-shadow: 0 0 5px rgba(106, 27, 154, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--purple-dark) 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .posts-section {
+            display: none;
+        }
+
+        .posts-section.active {
+            display: block;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .post-card {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid;
+        }
+
+        .post-card.poem {
+            border-top-color: var(--green-accent);
+        }
+
+        .post-card.novel {
+            border-top-color: var(--purple-dark);
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px var(--shadow);
+        }
+
+        .post-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .post-header h3 {
+            color: var(--green-dark);
+            margin-bottom: 8px;
+            font-size: 1.4em;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        .post-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .post-type.poem {
+            background-color: #c8e6c9;
+            color: #1b5e20;
+        }
+
+        .post-type.novel {
+            background-color: #e1bee7;
+            color: #4a148c;
+        }
+
+        .post-content {
+            padding: 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .post-content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(transparent, var(--bg-tertiary));
+        }
+
+        .post-footer {
+            padding: 15px 20px;
+            background-color: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .post-footer button {
+            background-color: var(--purple-dark);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .post-footer button:hover {
+            background-color: var(--purple-lighter);
+            transform: scale(1.05);
+        }
+
+        .post-footer button.delete {
+            background-color: #c62828;
+            margin-left: 5px;
+        }
+
+        .post-footer button.delete:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Novel Explore View */
+        .novel-explore-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .novel-explore-view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .novel-explore-header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--purple-dark) 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .novel-explore-header h2 {
+            font-size: 1.5em;
+        }
+
+        .close-explore {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .close-explore:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .novel-explore-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .novel-card-large {
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px var(--shadow);
+            text-align: center;
+            animation: slideIn 0.5s ease;
+            position: relative;
+            border: 3px solid var(--purple-dark);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .novel-card-large h3 {
+            color: var(--green-dark);
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .novel-card-large .by-author {
+            color: var(--purple-dark);
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .novel-card-large .card-date {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin-bottom: 30px;
+        }
+
+        .novel-card-large .content-preview {
+            color: var(--text-primary);
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .novel-card-large .card-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .novel-card-large button {
+            background: var(--purple-dark);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .novel-card-large button:hover {
+            background: var(--purple-lighter);
+            transform: translateY(-2px);
+        }
+
+        .novel-card-large button.delete {
+            background: #c62828;
+        }
+
+        .novel-card-large button.delete:hover {
+            background: #d32f2f;
+        }
+
+        .novel-nav-arrows {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .arrow-btn {
+            background: var(--purple-dark);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow-btn:hover {
+            background: var(--purple-lighter);
+            transform: scale(1.1);
+        }
+
+        .arrow-btn:disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .novel-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--purple-dark);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--empty-text);
+            font-size: 1.2em;
+        }
+
+        /* Full-page post view (replaces modal) */
+        .post-full-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .post-full-view.active {
+            display: block;
+        }
+
+        .full-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .close-full {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: var(--purple-dark);
+            margin-right: 20px;
+        }
+
+        .close-full:hover {
+            color: var(--purple-lighter);
+        }
+
+        .full-content {
+            margin-top: 20px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            font-size: 1.1em;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            background-color: var(--green-light);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            transition: background 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🎭 Poetic Novels</h1>
+            <p>A Haven for Poems & Novels</p>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Dark</span>
+        </button>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-category="all">All Posts</button>
+        <button class="nav-btn" data-category="poems">📖 Poems</button>
+        <button class="nav-btn" data-category="novels">📚 Novels</button>
+        <button class="nav-btn" data-category="add">✍️ Add Post</button>
+    </nav>
+
+    <div class="container">
+        <!-- Add Post Form -->
+        <div class="form-section active" id="addPostSection">
+            <h2>📝 Create Your Post</h2>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author</label>
+                    <input type="text" id="author" name="author" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <select id="type" name="type" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="poem">Poem</option>
+                        <option value="novel">Novel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea id="content" name="content" required></textarea>
+                </div>
+
+                <button type="submit">Publish Post</button>
+            </form>
+        </div>
+
+        <!-- All Posts Section -->
+        <div class="posts-section active" id="allPostsSection">
+            <h2 style="color: #2d5016; margin-bottom: 20px; font-size: 1.8em;">✨ All Posts</h2>
+            <div class="posts-grid" id="allPostsGrid"></div>
+        </div>
+
+        <!-- Poems Section -->
+        <div class="posts-section" id="poemsSection">
+            <h2 style="color: #2d5016; margin-bottom: 20px; font-size: 1.8em;">📖 Poems</h2>
+            <div class="posts-grid" id="poemsGrid"></div>
+        </div>
+
+        <!-- Novels Section -->
+        <div class="posts-section" id="novelsSection">
+            <h2 style="color: var(--purple-dark); margin-bottom: 20px; font-size: 1.8em;">📚 Novels</h2>
+            <div id="novelsGrid" style="text-align: center;">
+                <button onclick="openNovelExplore()" style="background: linear-gradient(135deg, var(--green-dark) 0%, var(--purple-dark) 100%); color: white; padding: 15px 40px; font-size: 1.1em; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                    📖 Explore Novels
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Novel Explore Full Page View -->
+    <div class="novel-explore-view" id="novelExploreView">
+        <div class="novel-explore-header">
+            <h2>📚 Explore Novels</h2>
+            <button class="close-explore" onclick="closeNovelExplore()">✕ Close</button>
+        </div>
+        <div class="novel-explore-container">
+            <button class="arrow-btn" onclick="previousNovel()" id="prevBtn">❮</button>
+            <div class="novel-card-large" id="novelCardLarge"></div>
+            <button class="arrow-btn" onclick="nextNovel()" id="nextBtn">❯</button>
+            <div class="novel-counter" id="novelCounter"></div>
+        </div>
+    </div>
+
+    <!-- Full-page Post View -->
+    <div class="post-full-view" id="postFullView">
+        <div class="full-header">
+            <button class="close-full" onclick="closeFullView()">← Back</button>
+            <h2 id="fullTitle"></h2>
+        </div>
+        <div id="fullContent" class="full-content"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Poetic Novels. All rights reserved. | Celebrate the art of words.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>  
